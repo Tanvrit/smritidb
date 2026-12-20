@@ -58,6 +58,8 @@ jobs:
       group: tanvrit
       labels: [self-hosted, Linux, X64]
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # No `version:` input on purpose. `packageManager` in the root package.json
@@ -132,6 +134,8 @@ jobs:
       group: tanvrit
       labels: [self-hosted, Linux, X64]
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # No `version:` input on purpose. `packageManager` in the root package.json
@@ -170,6 +174,8 @@ jobs:
       group: tanvrit
       labels: [self-hosted, macOS, ARM64]
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: Prepare macOS CI tools
         if: runner.os == 'macOS'
         uses: tanvrit/artifactory/.github/actions/macos-ci-tools@main
@@ -219,6 +225,8 @@ jobs:
       group: tanvrit
       labels: [self-hosted, macOS, ARM64]
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: Prepare macOS CI tools
         if: runner.os == 'macOS'
         uses: tanvrit/artifactory/.github/actions/macos-ci-tools@main
@@ -328,6 +336,8 @@ jobs:
       # "codeload.github.com/Tanvrit/artifactory ... download has timed out").
       # .github/actions/gradle-home is byte-identical between c0964105 (the
       # previous pin, 2026-09-24) and d83f530e (main as of 2026-10-31).
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: Prepare macOS CI tools
         if: runner.os == 'macOS'
         uses: tanvrit/artifactory/.github/actions/macos-ci-tools@d83f530e56b0711baf09651e70311d5a51abea39  # main as of 2026-10-31; same ref as gradle-home below
@@ -433,6 +443,8 @@ jobs:
     # No macos-ci-tools step: this job runs no tool, and that step costs a
     # ~19 MB action download at "Set up job" that can itself time out.
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: All bindings passed
         env:
           RESULTS: ${{ join(needs.*.result, ' ') }}

@@ -69,6 +69,8 @@ jobs:
       group: tanvrit
       labels: [self-hosted, macOS, ARM64]
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: Prepare macOS CI tools
         if: runner.os == 'macOS'
         uses: tanvrit/artifactory/.github/actions/macos-ci-tools@main
@@ -147,6 +149,8 @@ jobs:
       labels: [self-hosted, macOS, ARM64]
     needs: rust-core
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: Prepare macOS CI tools
         if: runner.os == 'macOS'
         uses: tanvrit/artifactory/.github/actions/macos-ci-tools@main
@@ -214,6 +218,8 @@ jobs:
       labels: [self-hosted, macOS, ARM64]
     needs: rust-core
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: Prepare macOS CI tools
         if: runner.os == 'macOS'
         uses: tanvrit/artifactory/.github/actions/macos-ci-tools@main
@@ -288,6 +294,8 @@ jobs:
       labels: [self-hosted, macOS, ARM64]
     needs: rust-core
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: Prepare macOS CI tools
         if: runner.os == 'macOS'
         uses: tanvrit/artifactory/.github/actions/macos-ci-tools@main
@@ -411,6 +419,8 @@ jobs:
       run:
         shell: bash
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: Prepare macOS CI tools
         if: runner.os == 'macOS'
         uses: tanvrit/artifactory/.github/actions/macos-ci-tools@main
@@ -515,6 +525,8 @@ jobs:
       labels: [self-hosted, macOS, ARM64]
     needs: rust-core
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: Prepare macOS CI tools
         if: runner.os == 'macOS'
         uses: tanvrit/artifactory/.github/actions/macos-ci-tools@main
@@ -622,6 +634,8 @@ jobs:
       group: tanvrit
       labels: [self-hosted, Linux, X64]
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # No `version:` input on purpose. `packageManager` in the root package.json
@@ -689,6 +703,8 @@ jobs:
       labels: [self-hosted, Linux, X64]
     needs: [rust-core, typescript]
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # No `version:` input on purpose. `packageManager` in the root package.json
@@ -759,6 +775,8 @@ jobs:
       group: tanvrit
       labels: [self-hosted, Linux, X64]
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Same uv provisioning as the `python` job — see the comments there.
@@ -793,6 +811,8 @@ jobs:
       group: tanvrit
       labels: [self-hosted, Linux, X64]
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: DavidAnson/markdownlint-cli2-action@21c1be1b93ad9ed58fa840aacc3f279cde2a72ff # v24.2.0
         with:

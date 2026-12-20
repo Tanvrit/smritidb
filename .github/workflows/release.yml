@@ -74,6 +74,8 @@ jobs:
     # and the object form (`{group, labels}`) is never parsed as a runner spec.
     runs-on: ${{ fromJSON(matrix.runner) }}
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: Prepare macOS CI tools
         if: runner.os == 'macOS'
         uses: tanvrit/artifactory/.github/actions/macos-ci-tools@main
@@ -107,6 +109,8 @@ jobs:
       group: tanvrit
       labels: [self-hosted, Linux, X64]
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # No `version:` input on purpose. `packageManager` in the root package.json
@@ -168,6 +172,8 @@ jobs:
       run:
         shell: bash
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - name: Prepare macOS CI tools
         if: runner.os == 'macOS'
         uses: tanvrit/artifactory/.github/actions/macos-ci-tools@main
@@ -232,6 +238,8 @@ jobs:
       labels: [self-hosted, Linux, X64]
     if: false # Flip to true once packages/smritidb-dotnet has a real csproj.
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
@@ -256,6 +264,8 @@ jobs:
     needs: [python-wheels, npm-package, kmp-jvm]
     if: startsWith(github.ref, 'refs/tags/v')
     steps:
+      - name: Register workspace cleanup
+        uses: Tanvrit/artifactory/.github/actions/workspace-cleanup@b2815719e175c6df219a785c2a03232f0a1e973d
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: artifacts
